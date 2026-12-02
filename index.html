@@ -85,7 +85,13 @@ input[type=range]{padding:0;margin-top:6px}
 .tname{text-align:center;color:var(--mut);font-weight:700;margin:10px 0}
 .tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .tile{aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--btn)}
-.tile.bt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0;gap:0}.tile.bt span{display:block;min-width:0;min-height:0}.tile.bt span:nth-child(1),.tile.bt span:nth-child(4){background:var(--lt)}.tile.bt span:nth-child(2),.tile.bt span:nth-child(3){background:var(--dk)}.tile.pt{background:#262522;padding:6px}.tile.pt svg{width:100%}
+.tile.bt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0;gap:0}.tile.bt span{display:block;min-width:0;min-height:0}.tile.bt span:nth-child(1),.tile.bt span:nth-child(4){background:var(--lt)}.tile.bt span:nth-child(2),.tile.bt span:nth-child(3){background:var(--dk)}
+.tile.bgTile{background:var(--btn);padding:0}
+.tile.bgTile span:nth-child(1),.tile.bgTile span:nth-child(4){background:var(--lt)}
+.tile.bgTile span:nth-child(2),.tile.bgTile span:nth-child(3){background:var(--dk)}
+.tile.pt{box-shadow:inset 0 0 0 1px #ffffff12}
+.tgrid{gap:12px}
+.tile.sel{outline:3px solid #8dbb61;outline-offset:2px}.tile.pt{background:#262522;padding:6px}.tile.pt svg{width:100%;filter:drop-shadow(0 2px 1px #0008)}
 .tile.st{flex-direction:column;font-size:11px;gap:2px}.tile.st span{font-size:10px}
 .tile.sel{outline:3px solid #7fa650;outline-offset:2px}
 .pal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.pal button{padding:3px;aspect-ratio:1;background:var(--card)}.pal button.on{background:var(--ac)}.pal svg{width:100%;height:100%}
@@ -173,9 +179,17 @@ b:'<circle cx="22.5" cy="7" r="2.3"/><path d="M22.5 9.5C18 12.5 16.5 17 17.8 21.
 q:'<path d="M11.5 13L14.5 24 17 10.5 19.8 21 22.5 8.8 25.2 21 28 10.5 30.5 24 33.5 13 31.2 29.5C32 31 32 33 32 36.5H13C13 33 13 31 13.8 29.5Z"/><circle cx="11.5" cy="12" r="2"/><circle cx="17" cy="9.2" r="2"/><circle cx="22.5" cy="7.7" r="2"/><circle cx="28" cy="9.2" r="2"/><circle cx="33.5" cy="12" r="2"/>',
 k:'<path d="M22.5 13C16.5 13 12.5 17.5 14 23.5 15 27 17 28 17 30.5H13.5V36.5H31.5V30.5H28C28 28 30 27 31 23.5 32.5 17.5 28.5 13 22.5 13Z"/><path d="M21 3H24V5.8H26.8V8.8H24V13H21V8.8H18.2V5.8H21Z"/>',
 n:'<path d="M31.5 36.5C32.5 29 32 20 26 14.5C25 13.5 24 13 24 13L24.5 8.5L21 11C20.3 11 19.7 11.2 19.2 11.7L10 20.5C9.2 21.3 9.2 22.8 10.2 23.5L12.5 25C13.3 25.6 14.4 25.5 15.1 24.9L18.5 21.8C17 25 14.5 28 14 32V36.5Z"/>'};
+var BODY_CLASSIC={
+p:'<path d="M22.5 9.5C17.2 9.5 15 13.5 17 18C18 20 19.5 21 19.5 23L16 32H29L25.5 23C25.5 21 27 20 28 18C30 13.5 27.8 9.5 22.5 9.5Z"/><path d="M13 32H32V37H13Z"/>',
+r:'<path d="M11 8H17V13H20V8H25V13H28V8H34V17H30V29L33 33V37H12V33L15 29V17H11Z"/>',
+b:'<path d="M22.5 6C17 11 15.5 17 19 22C20 24 20 26 18 29H15V37H30V29H27C25 26 25 24 26 22C29.5 17 28 11 22.5 6Z"/><path d="M20 12L25 17" stroke="#fff" stroke-width="1.4"/>',
+q:'<path d="M11 12L15 23L17 10L22.5 21L28 10L30 23L34 12L31 30H14Z"/><circle cx="11" cy="10" r="2.2"/><circle cx="17" cy="8" r="2.2"/><circle cx="22.5" cy="7" r="2.2"/><circle cx="28" cy="8" r="2.2"/><circle cx="34" cy="10" r="2.2"/><path d="M13 31H32V37H13Z"/>',
+k:'<path d="M22.5 11C15 11 13 17 16 23L18 29H27L29 23C32 17 30 11 22.5 11Z"/><path d="M21 2H24V6H28V9H24V13H21V9H17V6H21Z"/>',
+n:'<path d="M11 34C12 27 12 23 17 18L24 9L29 12L27 17C33 22 34 28 33 37H12Z"/><path d="M18 20L12 23L17 25" fill="none"/>'
+};
 var DET={p:'<path d="M16.8 24H28.2"/>',r:'<path d="M15.2 16H29.8M16.5 29H28.5"/>',b:'<path d="M21.8 14.5L25 18.5"/><path d="M17 28.3H28"/>',q:'<path d="M14 30.5H31"/>',k:'<path d="M17 29.5H28"/><path d="M16 23.5C19 25 26 25 29 23.5"/>',n:'<path d="M26 14.5C28 17.5 29 21 28.5 25.5"/>'};
 function pcBody(k,c,t){
- var y=STY[k],o=y[c],base='<rect x="10.5" y="36.5" width="24" height="4.2" rx="1.6"/>',B=BODY[t]+base,
+ var y=STY[k],o=y[c],shape=(y.shape==="classic"?BODY_CLASSIC:BODY),base='<rect x="10.5" y="36.5" width="24" height="4.2" rx="1.6"/>',B=shape[t]+base,
  g='<g fill="url(#g-'+k+c+')" stroke="'+o.s+'" stroke-width="'+y.sw+'" stroke-linejoin="round" stroke-linecap="round">'+B+"</g>";
  if(y.tex)g+='<g fill="url(#'+(y.tex===1?"wd":y.tex)+')" opacity=".4">'+B+"</g>";
  g+='<g fill="url(#sh)">'+B+"</g>";
@@ -708,8 +722,13 @@ hatch:TT("خطوط","Hatch","#dcdcd8","repeating-linear-gradient(45deg,#9a9a96 0
 parch:TT("ورق قديم","Parchment","radial-gradient(#f6ecc9,#e2d19c)","radial-gradient(#b99b5e,#8f7440)","#8f7440","#f6ecc9")};
 function BG(a,e,l,d){return {n:[a,e],v:[l,d]}}
 var BGT={def:{n:["افتراضي","Default"],v:null},dark:BG("داكن","Dark","#e8e6df","#0f0f0e"),blue:BG("أزرق","Blue","#e3edf9","#0f1b2d"),green:BG("أخضر","Green","#e4efdf","#13201a"),purple:BG("بنفسجي","Purple","#ece6f6","#1c1630"),warm:BG("دافئ","Warm","#f6ebdc","#241b14"),rose:BG("وردي","Rose","#f9e6ea","#2a1519"),sand:BG("رملي","Sand","#f2e8d5","#2a2318"),
-sunset:BG("غروب","Sunset","linear-gradient(160deg,#ffe3c8,#f7b6c2)","linear-gradient(160deg,#2a1530,#4a1f2f)"),sea:BG("بحر","Sea","linear-gradient(160deg,#d7f0ff,#a9d4f5)","linear-gradient(160deg,#08203a,#0d3b66)"),wood:BG("غابة","Woods","linear-gradient(160deg,#e3f3dc,#b9dcae)","linear-gradient(160deg,#0c1f14,#16382a)"),space:BG("فضاء","Space","linear-gradient(160deg,#e6e4f7,#c5c1ee)","linear-gradient(160deg,#10102a,#241a4a)")};
-function SP2(a,e,wg,ws,bg,bs,sw,tex){return {n:[a,e],sw:sw===undefined?1.3:sw,tex:tex,w:{g:wg,s:ws},b:{g:bg,s:bs}}}
+sunset:BG("غروب","Sunset","radial-gradient(circle at 15% 15%,#fff1d9 0 2px,transparent 3px),linear-gradient(145deg,#ffe3c8,#f7b6c2 55%,#d58c9c)","radial-gradient(circle at 80% 15%,#f5b4a2 0 1px,transparent 3px),linear-gradient(145deg,#2a1530,#4a1f2f)"),
+sea:BG("بحر","Sea","repeating-linear-gradient(135deg,#d7f0ff 0 8px,#c5e5f5 8px 10px,#a9d4f5 10px 18px)","repeating-linear-gradient(135deg,#08203a 0 8px,#103451 8px 10px,#0d3b66 10px 18px)"),
+wood:BG("خشب","Wood","repeating-linear-gradient(90deg,#e7d0a7 0 5px,#dfc194 5px 8px,#ead8b7 8px 14px)","repeating-linear-gradient(90deg,#302116 0 5px,#422b1a 5px 8px,#24170f 8px 14px)"),
+space:BG("فضاء","Space","radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 70%,#c5c1ee 0 1px,transparent 2px),linear-gradient(160deg,#e6e4f7,#c5c1ee)","radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 80% 70%,#c5c1ee 0 1px,transparent 2px),linear-gradient(160deg,#10102a,#241a4a)"),
+linen:BG("كتان","Linen","repeating-linear-gradient(0deg,#f5eee3 0 2px,#eee3d3 2px 3px),repeating-linear-gradient(90deg,#f5eee3 0 2px,#e9dece 2px 3px)","repeating-linear-gradient(0deg,#34312c 0 2px,#292622 2px 3px),repeating-linear-gradient(90deg,#34312c 0 2px,#292622 2px 3px)"),
+carbon:BG("كربون","Carbon","repeating-linear-gradient(45deg,#e8e8e8 0 3px,#d6d6d6 3px 6px)","repeating-linear-gradient(45deg,#252525 0 3px,#333 3px 6px)")};
+function SP2(a,e,wg,ws,bg,bs,sw,tex,shape){return {n:[a,e],sw:sw===undefined?1.3:sw,tex:tex,shape:shape||"standard",w:{g:wg,s:ws},b:{g:bg,s:bs}}}
 Object.assign(STY,{
 neowood:SP2("نيو-خشب","Neo-Wood",["#f1e5cd","#d6c19b"],"#5a4a38",["#524e49","#2d2a27"],"#151311",1.1,1),
 glass:SP2("زجاج","Glass",["#f8fbff","#cfe1f2"],"#6b86a0",["#5b6b7d","#2b3544"],"#10161d"),
@@ -723,7 +742,10 @@ forest:SP2("غابة","Forest",["#eef5dc","#b9d08a"],"#3b5a1c",["#5b7a3a","#2740
 sand:SP2("رمل","Sand",["#fff6e0","#ecd29a"],"#6b5320",["#9c7b4a","#5b4325"],"#2a1e0d"),
 night:SP2("ليل","Night",["#dfe6ff","#9fb0e8"],"#2a3a7a",["#3a3f6e","#14173a"],"#07081c"),
 flat:SP2("مسطّح","Flat",["#f4f4f4","#f4f4f4"],"none",["#3a3a3a","#3a3a3a"],"none",0),
-bubble:SP2("فقاعة","Bubble",["#ffffff","#e6f0ff"],"#4a6fa5",["#4a4a5a","#22222c"],"#0c0c12",2.6)});
+bubble:SP2("فقاعة","Bubble",["#ffffff","#e6f0ff"],"#4a6fa5",["#4a4a5a","#22222c"],"#0c0c12",2.6),
+classic:SP2("كلاسيكي","Classic",["#fff0d5","#d9bd91"],"#604b32",["#4b4842","#242321"],"#111",1.35,null,"classic"),
+staunton:SP2("ستاوتون","Staunton",["#f6e8ca","#c7a978"],"#59452d",["#55514a","#24211e"],"#111",1.5,null,"classic"),
+mono:SP2("أحادي","Monochrome",["#ffffff","#c8c8c8"],"#333",["#777","#222"],"#111",1.2,null,"classic")});
 if(S.sound===undefined)S.sound="std";if(S.vol===undefined)S.vol=.7;CR.rated=false;
 
 /* sounds */
@@ -753,7 +775,7 @@ function renderTheme(){
  var items="",cur2=S[TTAB==="bg"?"bg":TTAB],nm="";
  if(TTAB==="board")Object.keys(BT).forEach(function(k){var t=BT[k];if(k===S.board)nm=L(t.n[0],t.n[1]);items+='<div class="tile bt '+(k===S.board?"sel":"")+'" onclick="setT(\'board\',\''+k+'\')" style="--lt:'+t.l+";--dk:"+t.d+'"><span class="l"></span><span class="d"></span><span class="d"></span><span class="l"></span></div>'});
  if(TTAB==="pieces")Object.keys(STY).forEach(function(k){var t=STY[k];if(k===S.pieces)nm=L(t.n[0],t.n[1]);items+='<div class="tile pt '+(k===S.pieces?"sel":"")+'" onclick="setT(\'pieces\',\''+k+'\')"><svg viewBox="0 0 45 45">'+pcBody(k,"w","n")+"</svg></div>"});
- if(TTAB==="bg")Object.keys(BGT).forEach(function(k){var t=BGT[k];if(k===S.bg)nm=L(t.n[0],t.n[1]);var v=t.v?t.v[dark?1:0]:(dark?"#1b1a18":"#f3f2ec");items+='<div class="tile '+(k===S.bg?"sel":"")+'" onclick="setT(\'bg\',\''+k+'\')" style="background:'+v+'"></div>'});
+ if(TTAB==="bg")Object.keys(BGT).forEach(function(k){var t=BGT[k];if(k===S.bg)nm=L(t.n[0],t.n[1]);var v=t.v?t.v[dark?1:0]:(dark?"#1b1a18":"#f3f2ec");items+='<div class="tile bt bgTile '+(k===S.bg?"sel":"")+'" onclick="setT(\'bg\',\''+k+'\')" style="--lt:'+v+';--dk:'+v+'"><span></span><span></span><span></span><span></span></div>'});
  if(TTAB==="sound"){Object.keys(SNDN).forEach(function(k){if(k===S.sound)nm=L(SNDN[k][0],SNDN[k][1]);items+='<div class="tile st '+(k===S.sound?"sel":"")+'" onclick="setT(\'sound\',\''+k+'\')">'+(k==="off"?"🔇":"🔊")+"<span>"+L(SNDN[k][0],SNDN[k][1])+"</span></div>"});
   items+='<div style="grid-column:1/-1">'+'<span class="lb">'+L("مستوى الصوت","Volume")+'</span><div class="seg">'+[[.35,L("منخفض","Low")],[.7,L("متوسط","Medium")],[1,L("عالٍ","High")]].map(function(v){return '<button class="'+(S.vol===v[0]?"on":"")+'" onclick="setT(\'vol\','+v[0]+')">'+v[1]+"</button>"}).join("")+"</div></div>"}
  $("theme").innerHTML=topBar("show(TBK)",L("المظهر","Theme"))+'<div class="bgrid" id="pvb">'+pv+'</div><div class="tabs2">'+tabs.map(function(t){return '<button class="'+(TTAB===t[0]?"on":"")+'" onclick="TTAB=\''+t[0]+'\';renderTheme()">'+t[1]+"</button>"}).join("")+'</div><div class="tname">'+nm+'</div><div class="tgrid">'+items+"</div>"}
